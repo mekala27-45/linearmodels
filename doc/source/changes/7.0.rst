@@ -140,6 +140,10 @@ be added to 7.1. 7.2 also contains the fixes below.
   which happens when the regressors fit the dependent variable exactly. 7.1 divided 0
   by 0 and raised a ``ValueError`` or a ``ZeroDivisionError``, depending on the platform
   (:issue:`879`).
+- The summaries of the IV results, of ``first_stage`` and of ``compare`` accept
+  endogenous variables and instruments whose names are not strings, such as the integer
+  column names of ``pd.DataFrame(x)``. 7.1 fit these models but raised a ``TypeError``
+  or a ``KeyError`` when the summary was created.
 
 .. rubric:: Documentation and maintenance
 
