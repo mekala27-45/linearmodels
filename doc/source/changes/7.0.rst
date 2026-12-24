@@ -129,6 +129,10 @@ be added to 7.1. 7.2 also contains the fixes below.
   example share equations that sum to one. The check uses the correlation matrix, so it
   does not depend on the units of the equations. 7.1 inverted the rounding error and
   returned arbitrary estimates, at most with a ``RuntimeWarning`` (:issue:`885`).
+- ``SUR``, ``IV3SLS`` and ``IVSystemGMM`` accept variables whose names are not strings,
+  such as the integer column names of ``pd.DataFrame(x)``. 7.1 raised a ``TypeError``
+  when the model was created, and the summaries of ``IV3SLS`` and ``IVSystemGMM`` raised
+  a ``TypeError`` for the names of the endogenous variables and the instruments.
 - The two-way clustered covariance of ``IV2SLS``, ``IVLIML`` and ``AbsorbingLS`` puts
   two observations in the same group of the intersection of the clusters only if they
   share both labels. 7.1 encoded each pair of labels as an integer, so that float
