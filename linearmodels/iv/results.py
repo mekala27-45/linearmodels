@@ -741,8 +741,8 @@ class OLSResults(_LSModelResultsBase):
         instruments = self.model.instruments
         if instruments.shape[1] > 0:
             endog = self.model.endog
-            extra_text.append("Endogenous: " + ", ".join(endog.cols))
-            extra_text.append("Instruments: " + ", ".join(instruments.cols))
+            extra_text.append("Endogenous: " + ", ".join(map(str, endog.cols)))
+            extra_text.append("Instruments: " + ", ".join(map(str, instruments.cols)))
             cov_descr = str(self._cov_estimator)
             extra_text.extend(list(cov_descr.split("\n")))
 
@@ -1284,7 +1284,8 @@ class FirstStageResults(_SummaryStr):
             else:
                 vals.append(list(diagnostics[c]))
         stubs = [stubs_lookup[s] for s in list(diagnostics.columns)]
-        header = list(diagnostics.index)
+        # The keys of individual are the names of the endogenous variables as str
+        header = [str(var) for var in diagnostics.index]
 
         params = []
         for var in header:
@@ -1299,7 +1300,7 @@ class FirstStageResults(_SummaryStr):
 
         params_stub = []
         for var in res.params.index:
-            params_stub.extend([var, ""])
+            params_stub.extend([str(var), ""])
 
         title = "First Stage Estimation Results"
 
@@ -2587,7 +2588,7 @@ class IVModelComparison(_ModelComparison):
             for j in range(len(self._results)):
                 instr = all_instr[j]
                 if len(instr) > i:
-                    row.append(instr[i])
+                    row.append(str(instr[i]))
                 else:
                     row.append("")
             instruments.append(row)
