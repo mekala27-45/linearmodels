@@ -414,6 +414,29 @@ def test_compare(data, stars):
     assert isinstance(str(c.summary), str)
 
 
+def test_compare_non_string_names():
+    rng = np.random.default_rng(0)
+    nobs = 200
+    instr = pd.DataFrame(rng.standard_normal((nobs, 2)), columns=[3, 4])
+    endog = pd.DataFrame({2: instr[3] + instr[4] + rng.standard_normal(nobs)})
+    exog = pd.DataFrame({0: np.ones(nobs), 1: rng.standard_normal(nobs)})
+    dep = pd.Series(2 * endog[2] + rng.standard_normal(nobs), name=5)
+    res1 = IV2SLS(dep, exog, endog, instr).fit()
+    res2 = IVGMM(dep, exog, endog, instr).fit()
+    res3 = IV2SLS(dep, exog, None, None).fit()
+    smry = compare({"a": res1, "b": res2, "c": res3}).summary
+    instr_rows = [
+        [cell.data.strip() for cell in row]
+        for row in smry.tables[0]
+        if row[0].data.strip() in ("Instruments", "")
+    ]
+    assert ["Instruments", "3", "3", ""] in instr_rows
+    assert ["", "4", "4", ""] in instr_rows
+    smry.as_html()
+    smry.as_latex()
+    smry.as_csv()
+
+
 def test_compare_single(data):
     res1 = IV2SLS(data.dep, data.exog, data.endog, data.instr).fit()
     c = compare([res1])

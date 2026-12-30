@@ -2754,7 +2754,7 @@ class IVModelComparison(_ModelComparison):
             for j in range(len(self._results)):
                 instr = all_instr[j]
                 if len(instr) > i:
-                    row.append(instr[i])
+                    row.append(str(instr[i]))
                 else:
                     row.append("")
             instruments.append(row)
