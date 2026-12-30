@@ -2014,6 +2014,8 @@ class PanelModelComparison(_ModelComparison):
             axis=1,
         )
         vals_lst = [list(v) for v in vals.T.values]
+        # The name of the dependent variable need not be a str
+        vals_lst[0] = [str(v) for v in vals_lst[0]]
         vals_lst[2] = [str(v) for v in vals_lst[2]]
         for i in range(4, len(vals_lst)):
             f = _str

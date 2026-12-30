@@ -174,6 +174,29 @@ def test_multiple_no_effects(data):
     compare({"a": res, "model2": res3, "model3": res4})
 
 
+def test_compare_non_string_names():
+    rng = np.random.default_rng(0)
+    idx = pd.MultiIndex.from_product([range(20), range(5)], names=["entity", "time"])
+    x = pd.DataFrame(rng.standard_normal((100, 2)), index=idx)
+    x[2] = 1.0
+    y = pd.Series(rng.standard_normal(100), index=idx, name=0)
+    res = PanelOLS(y, x[[0, 1]], entity_effects=True).fit()
+    res2 = PooledOLS(y, x).fit()
+    res3 = RandomEffects(y, x).fit()
+    comp = compare({"a": res, "b": res2, "c": res3})
+    smry = comp.summary
+    table = smry.tables[0]
+    assert table[1][0].data.strip() == "Dep. Variable"
+    assert [cell.data.strip() for cell in table[1][1:]] == ["0", "0", "0"]
+    text = str(smry)
+    assert "Entity" in text
+    for name in ("0", "1", "2"):
+        assert any(line.split()[0] == name for line in text.splitlines() if line)
+    smry.as_html()
+    smry.as_latex()
+    smry.as_csv()
+
+
 # Reference values for the Pesaran CD test, (statistic, p-value), computed with
 # plm::pcdtest(test="cd") from R 4.6.1 and plm 2.6.7. The panels in
 # PESARAN_PANELS were written to CSV (pesaran_panel(**kwargs).reset_index())
