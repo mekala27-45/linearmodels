@@ -261,6 +261,9 @@ be added to 7.1. 7.2 also contains the fixes below.
   can be used in the system models and in ``summary`` of the IV results and of
   ``first_stage``. 7.1 raised a ``TypeError`` or a ``KeyError`` (:issue:`941`,
   :issue:`950`).
+- ``summary`` of ``compare`` accepts names that are not strings, such as a ``Series``
+  named 0, for the dependent variable of the panel models and for the instruments of
+  the IV models. 7.1 raised a ``TypeError``.
 - The formulas of the system models can contain an interaction, such as ``w:z``, in an
   equation with a label. 7.1 raised a ``ValueError`` (:issue:`939`).
 - ``predict`` with ``data`` works for a ``PanelOLS`` model from ``from_formula`` that
